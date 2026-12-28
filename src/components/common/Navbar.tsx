@@ -7,7 +7,9 @@ import { useState } from 'react';
 export default function Navbar() {
     const [isOpen, setIsOpen] = useState(false);
 
-    const menuItems = ['Projects', 'Skills', 'Experience', 'Contact'];
+    const menuItems = ['Services', 'Projects', 'Skills', 'Experience', 'Contact'];
+    // Services has its own page; the rest are sections on the home page
+    const hrefFor = (item: string) => (item === 'Services' ? '/services' : `/#${item.toLowerCase()}`);
 
     return (
         <nav className="bg-gray-900/60 backdrop-blur-md border-b border-gray-700/30 sticky top-0 z-50 shadow-lg shadow-black/20">
@@ -35,7 +37,7 @@ export default function Navbar() {
                         {menuItems.map((item) => (
                             <Link
                                 key={item}
-                                href={`#${item.toLowerCase()}`}
+                                href={hrefFor(item)}
                                 className="group relative px-2 py-1"
                             >
                                 <span className="text-gray-300 group-hover:text-white transition-colors font-medium">
@@ -99,7 +101,7 @@ export default function Navbar() {
                                         transition={{ delay: index * 0.1 }}
                                     >
                                         <Link
-                                            href={`#${item.toLowerCase()}`}
+                                            href={hrefFor(item)}
                                             onClick={() => setIsOpen(false)}
                                             className="block px-4 py-2 text-gray-300 hover:text-white hover:bg-gray-800/50 rounded-lg transition-all"
                                         >

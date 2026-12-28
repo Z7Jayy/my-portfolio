@@ -24,10 +24,10 @@ export default function Footer() {
                     <div className="text-center">
                         <h4 className="text-gray-200 font-semibold mb-3">Quick Links</h4>
                         <div className="flex flex-col gap-2">
-                            {['Projects', 'Skills', 'Experience', 'Contact'].map((item) => (
+                            {['Services', 'Projects', 'Skills', 'Experience', 'Contact'].map((item) => (
                                 <Link
                                     key={item}
-                                    href={`#${item.toLowerCase()}`}
+                                    href={item === 'Services' ? '/services' : `/#${item.toLowerCase()}`}
                                     className="text-gray-400 hover:text-gray-200 transition-colors text-sm"
                                 >
                                     {item}
@@ -41,9 +41,9 @@ export default function Footer() {
                         <h4 className="text-gray-200 font-semibold mb-3">Connect</h4>
                         <div className="flex justify-center md:justify-end gap-4 mb-4">
                             {[
-                                { name: 'GitHub', url: 'https://github.com/yourusername' },
+                                { name: 'GitHub', url: 'https://github.com/Z7Jayy' },
                                 { name: 'LinkedIn', url: 'https://www.linkedin.com/in/johnathon-richardson-65619a26a/' },
-                                { name: 'Email', url: 'mailto:your.email@example.com' }
+                                { name: 'Email', url: 'mailto:jrcodedd@gmail.com' }
                             ].map((platform) => (
                                 <motion.div
                                     key={platform.name}
