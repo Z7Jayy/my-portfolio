@@ -9,7 +9,7 @@ export default function Experience() {
                     <div className="mb-8">
                         <h3 className="text-2xl font-bold text-blue-700 dark:text-blue-400">De Montfort University</h3>
                         <p className="text-lg font-semibold text-gray-800 dark:text-gray-200">BSc (Hons) Software Engineering</p>
-                        <p className="text-gray-600 dark:text-gray-300">Sept 2021 - July 2025</p>
+                        <p className="text-gray-600 dark:text-gray-300">Sept 2022 - July 2025</p>
                         <p className="mt-2 text-green-700 dark:text-green-400 font-bold">
                             First Class Honours (Degree Mark: 80/100)
                         </p>

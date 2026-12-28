@@ -97,7 +97,7 @@ export default function HeroSection() {
                         </motion.a>
                         <motion.a
                             whileHover={{ y: -3, scale: 1.1 }}
-                            href="https://www.linkedin.com/in/johnathon-richardson-65619a26a/"
+                            href="https://www.linkedin.com/in/johnathonrichardson/"
                             target="_blank"
                             className="text-gray-400 hover:text-gray-200 transition-colors text-base sm:text-lg font-medium"
                         >

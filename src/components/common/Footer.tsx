@@ -43,7 +43,7 @@ export default function Footer() {
                         <div className="flex justify-center md:justify-end gap-4 mb-4">
                             {[
                                 { name: 'GitHub', url: 'https://github.com/Z7Jayy' },
-                                { name: 'LinkedIn', url: 'https://www.linkedin.com/in/johnathon-richardson-65619a26a/' }
+                                { name: 'LinkedIn', url: 'https://www.linkedin.com/in/johnathonrichardson/' }
                             ].map((platform) => (
                                 <motion.div
                                     key={platform.name}
