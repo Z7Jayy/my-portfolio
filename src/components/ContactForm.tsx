@@ -1,13 +1,15 @@
 // components/ContactForm.tsx (Minimal Version with Logos)
 'use client';
 import { motion } from 'framer-motion';
+import EmailLink from './EmailLink';
+import { contact } from '@/data/services';
 
 export default function ContactForm() {
     const contactMethods = [
         {
             name: 'Email',
-            handle: 'jaecodedd@gmail.com',
-            href: 'mailto:jaecodedd@gmail.com',
+            handle: contact.email,
+            href: '',
             icon: (
                 <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
                     <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
@@ -29,7 +31,7 @@ export default function ContactForm() {
         {
             name: 'LinkedIn',
             handle: 'Johnathon Richardson',
-            href: 'https://www.linkedin.com/in/johnathon-richardson-65619a26a/',
+            href: 'https://www.linkedin.com/in/johnathonrichardson/',
             icon: (
                 <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
                     <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
@@ -47,12 +49,16 @@ export default function ContactForm() {
             className="max-w-4xl mx-auto"
         >
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {contactMethods.map((method, index) => (
-                    <motion.a
+                {contactMethods.map((method, index) => {
+                    const isEmail = method.name === 'Email';
+                    const Card = isEmail ? motion.div : motion.a;
+                    const linkProps = isEmail
+                        ? {}
+                        : { href: method.href, target: '_blank', rel: 'noopener noreferrer' };
+                    return (
+                    <Card
                         key={method.name}
-                        href={method.href}
-                        target={method.href.startsWith('http') ? '_blank' : undefined}
-                        rel={method.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                        {...linkProps}
                         whileHover={{ scale: 1.05, y: -5 }}
                         whileTap={{ scale: 0.95 }}
                         initial={{ opacity: 0, y: 20 }}
@@ -92,8 +98,18 @@ export default function ContactForm() {
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
                             </svg>
                         </div>
-                    </motion.a>
-                ))}
+                        {isEmail && (
+                            <EmailLink
+                                subject="Project enquiry"
+                                aria-label="Email Johnathon"
+                                className="absolute inset-0 z-20 rounded-2xl"
+                            >
+                                <span className="sr-only">Email Johnathon</span>
+                            </EmailLink>
+                        )}
+                    </Card>
+                    );
+                })}
             </div>
 
             {/* Additional Info */}
@@ -124,14 +140,14 @@ export default function ContactForm() {
                 viewport={{ once: true }}
                 className="mt-8 flex flex-col sm:flex-row gap-4 justify-center"
             >
-                <motion.a
-                    href="mailto:jaecodedd@gmail.com?subject=Portfolio%20Inquiry%20-%20Potential%20Project&body=Hi%20Johnathon,%0D%0A%0D%0AI%20saw%20your%20portfolio%20and%20am%20interested%20in%20discussing%20a%20project.%0D%0A%0D%0ABest%20regards,"
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
-                    className="px-6 py-3 bg-gradient-to-r from-blue-600 to-blue-700 rounded-full font-semibold text-white hover:from-blue-500 hover:to-blue-600 transition-all shadow-lg hover:shadow-blue-500/25 text-center"
-                >
-                    Quick Email
-                </motion.a>
+                <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className="flex">
+                    <EmailLink
+                        subject="Project enquiry"
+                        className="w-full px-6 py-3 bg-gradient-to-r from-blue-600 to-blue-700 rounded-full font-semibold text-white hover:from-blue-500 hover:to-blue-600 transition-all shadow-lg hover:shadow-blue-500/25 text-center"
+                    >
+                        Quick Email
+                    </EmailLink>
+                </motion.div>
 
                 <motion.a
                     href="https://www.instagram.com/jaecodedd"

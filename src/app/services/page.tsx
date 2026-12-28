@@ -3,6 +3,7 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import ClientLayout from '@/components/ClientLayout';
+import EmailLink from '@/components/EmailLink';
 import ScrollProgressBar from '@/components/ScrollProgressBar';
 import StarTrailBackground from '@/components/StarTrailBackground';
 import { carePlans, contact, services, steps, work } from '@/data/services';
@@ -10,13 +11,8 @@ import { carePlans, contact, services, steps, work } from '@/data/services';
 export const metadata: Metadata = {
     title: 'Services & Prices | Johnathon Richardson',
     description:
-        'Websites, online shops, booking systems, mobile apps and custom software for businesses in the UK and Anguilla. See starting prices.',
+        'Websites, online shops, booking systems, mobile apps and custom software for businesses. See starting prices.',
 };
-
-const quoteLink = (subject: string) =>
-    `mailto:${contact.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(
-        'Hi Johnathon,\n\nMy business/project:\nWhat I need:\nMy rough budget:\nWhen I need it by:\n'
-    )}`;
 
 const heading =
     'text-3xl sm:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-200 to-gray-400';
@@ -39,13 +35,13 @@ export default function ServicesPage() {
                     </h1>
                     <p className="mt-6 text-lg leading-relaxed text-gray-300">
                         I’m Johnathon, a software engineer building websites, apps and custom software for
-                        businesses in the UK and Anguilla. These are starting prices. You’ll get a fixed quote
+                        businesses. These are starting prices. You’ll get a fixed quote
                         before any work begins.
                     </p>
                     <div className="mt-8 flex flex-col justify-center gap-4 sm:flex-row">
-                        <a href={quoteLink('Project quote')} className={primaryButton}>
+                        <EmailLink subject="Project quote" className={primaryButton}>
                             Get a quote
-                        </a>
+                        </EmailLink>
                         <a href="#prices" className={secondaryButton}>
                             See prices
                         </a>
@@ -75,20 +71,20 @@ export default function ServicesPage() {
                                             <p className="mt-1 text-sm text-gray-400">{service.note}</p>
                                         )}
                                     </div>
-                                    <a
-                                        href={quoteLink(`Quote: ${service.title}`)}
+                                    <EmailLink
+                                        subject={`Quote: ${service.title}`}
                                         aria-label={`Ask about ${service.title.toLowerCase()}`}
                                         className="rounded-full border border-gray-500 px-5 py-2.5 text-sm font-semibold text-gray-200 transition-colors hover:bg-white/10"
                                     >
                                         Ask about this
-                                    </a>
+                                    </EmailLink>
                                 </div>
                             </article>
                         ))}
                     </div>
                     <p className="mt-6 text-sm leading-relaxed text-gray-400">
                         Domains, hosting, app store accounts and payment processing fees are paid to those
-                        providers and aren’t included. Anguilla clients can be quoted in US dollars.
+                        providers and aren’t included. I can quote in pounds or US dollars.
                     </p>
                 </section>
 
@@ -165,9 +161,9 @@ export default function ServicesPage() {
                         Tell me what you need, even if it’s only a rough idea. If it isn’t on this page, ask anyway.
                     </p>
                     <div className="mt-8 flex flex-col justify-center gap-4 sm:flex-row">
-                        <a href={quoteLink('Project quote')} className={primaryButton}>
+                        <EmailLink subject="Project quote" className={primaryButton}>
                             Email me
-                        </a>
+                        </EmailLink>
                         <a
                             href={contact.instagram}
                             target="_blank"

@@ -2,6 +2,7 @@
 'use client';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
+import EmailLink from '@/components/EmailLink';
 
 export default function Footer() {
     const year = new Date().getFullYear();
@@ -42,8 +43,7 @@ export default function Footer() {
                         <div className="flex justify-center md:justify-end gap-4 mb-4">
                             {[
                                 { name: 'GitHub', url: 'https://github.com/Z7Jayy' },
-                                { name: 'LinkedIn', url: 'https://www.linkedin.com/in/johnathon-richardson-65619a26a/' },
-                                { name: 'Email', url: 'mailto:jrcodedd@gmail.com' }
+                                { name: 'LinkedIn', url: 'https://www.linkedin.com/in/johnathonrichardson/' }
                             ].map((platform) => (
                                 <motion.div
                                     key={platform.name}
@@ -62,6 +62,11 @@ export default function Footer() {
                                     </Link>
                                 </motion.div>
                             ))}
+                            <motion.div whileHover={{ y: -3 }} whileTap={{ scale: 0.95 }}>
+                                <EmailLink className="text-gray-400 hover:text-gray-200 transition-colors text-sm font-medium">
+                                    Email
+                                </EmailLink>
+                            </motion.div>
                         </div>
                     </div>
                 </div>

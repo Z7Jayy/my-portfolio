@@ -26,7 +26,7 @@ export const projects = [
     },
     {
         title: "Holis-tech Wellness Website",
-        description: "Developed and deployed a full-stack booking platform for UK and Anguilla clients using React, Firebase, and Stripe.",
+        description: "Developed and deployed a full-stack booking platform for a physiotherapy business using React, Firebase, and Stripe.",
         technologies: ["HTML", "CSS", "React", "Firebase", "Stripe", "Resend API", "Node.js"],
         githubLink: "#",
         liveLink: "https://holistechwellness.com",

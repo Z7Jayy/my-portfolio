@@ -9,7 +9,7 @@ export default function Experience() {
                     <div className="mb-8">
                         <h3 className="text-2xl font-bold text-blue-700 dark:text-blue-400">De Montfort University</h3>
                         <p className="text-lg font-semibold text-gray-800 dark:text-gray-200">BSc (Hons) Software Engineering</p>
-                        <p className="text-gray-600 dark:text-gray-300">Sept 2021 - July 2025</p>
+                        <p className="text-gray-600 dark:text-gray-300">Sept 2022 - July 2025</p>
                         <p className="mt-2 text-green-700 dark:text-green-400 font-bold">
                             First Class Honours (Degree Mark: 80/100)
                         </p>
@@ -41,9 +41,9 @@ export default function Experience() {
                     <h3 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mb-6">Work Experience</h3>
 
                     <div className="mb-8">
-                        <h4 className="text-xl font-bold text-green-700 dark:text-green-400">Graduate Software Engineer</h4>
+                        <h4 className="text-xl font-bold text-green-700 dark:text-green-400">Graduate Software Engineer Intern</h4>
                         <p className="text-lg font-semibold text-gray-800 dark:text-gray-200">Legal-Pythia LLP</p>
-                        <p className="text-gray-600 dark:text-gray-300">Aug 2026 – Present</p>
+                        <p className="text-gray-600 dark:text-gray-300">Aug 2026 – Sept 2026</p>
 
                         <ul className="list-disc pl-5 mt-4 space-y-2 text-gray-700 dark:text-gray-300">
                             <li>Contributed to a fintech SaaS platform as part of a client engagement, working across backend (AWS, GraphQL, DynamoDB) and frontend (Next.js/React).</li>
@@ -66,7 +66,7 @@ export default function Experience() {
                         <h4 className="text-xl font-bold">Full-Stack Physiotherapy Website (Launched)</h4>
                         <p className="text-sm text-blue-500 dark:text-blue-400 font-mono mt-1">Tech: React, Firebase, Stripe, Resend API, Node.js</p>
                         <ul className="list-disc pl-5 mt-3 space-y-2 text-gray-700 dark:text-gray-300">
-                            <li>Engineered a production-ready booking platform serving UK and Anguilla markets with real-time scheduling.</li>
+                            <li>Engineered a production-ready booking platform with real-time scheduling.</li>
                             <li>Integrated **Stripe payments** with automated cancellation policies and refund processing.</li>
                             <li>Built a comprehensive **admin dashboard** for service management and customer communications.</li>
                             <li>Deployed scalable Firebase infrastructure handling concurrent bookings and automated email systems.</li>
