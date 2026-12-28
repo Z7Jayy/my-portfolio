@@ -1,5 +1,6 @@
 'use client';
 import { motion } from 'framer-motion';
+import EmailLink from '@/components/EmailLink';
 import Image from 'next/image'; // <-- ADDED for image optimization
 
 export default function HeroSection() {
@@ -102,13 +103,11 @@ export default function HeroSection() {
                         >
                             LinkedIn
                         </motion.a>
-                        <motion.a
-                            whileHover={{ y: -3, scale: 1.1 }}
-                            href="mailto:jaecodedd@gmail.com"
-                            className="text-gray-400 hover:text-gray-200 transition-colors text-base sm:text-lg font-medium"
-                        >
-                            Email
-                        </motion.a>
+                        <motion.div whileHover={{ y: -3, scale: 1.1 }}>
+                            <EmailLink className="text-gray-400 hover:text-gray-200 transition-colors text-base sm:text-lg font-medium">
+                                Email
+                            </EmailLink>
+                        </motion.div>
                     </div>
                 </motion.div>
             </div>

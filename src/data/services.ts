@@ -126,7 +126,7 @@ export const carePlans = [
 export const work = [
     {
         title: 'Holis-Tech Wellness',
-        detail: 'Booking and payments for a physiotherapy business in the UK and Anguilla.',
+        detail: 'Booking and payments for a physiotherapy business.',
         image: '/holistech-wellness-screenshot.jpg',
         link: 'https://holistechwellness.com',
     },
